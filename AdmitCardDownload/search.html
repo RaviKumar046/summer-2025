@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Exams - Admit Card Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: #0d47a1;
+      padding: 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+    }
+
+    .nav-links li {
+      margin: 0;
+    }
+
+    .nav-links a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 18px 25px;
+      transition: background 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: #1565c0;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 3px 0 0 3px;
+      outline: none;
+      width: 250px;
+    }
+
+    .search-box button {
+      padding: 8px 20px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 0 3px 3px 0;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .search-box button:hover {
+      background: #f57c00;
+    }
+
+    header {
+      background: #1a237e;
+      padding: 25px 30px;
+      color: white;
+      border-bottom: 3px solid #ff9800;
+    }
+
+    header h1 {
+      color: white;
+      font-size: 2em;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    header p {
+      color: #e3f2fd;
+      font-size: 1em;
+    }
+
+    .notice {
+      background: #fff9e6;
+      border-left: 4px solid #ff9800;
+      padding: 15px 20px;
+      margin: 20px;
+      border-radius: 0;
+      box-shadow: none;
+      border-right: 1px solid #ffe0b2;
+      border-top: 1px solid #ffe0b2;
+      border-bottom: 1px solid #ffe0b2;
+    }
+
+    .notice strong {
+      color: #e65100;
+      font-weight: 600;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+      margin: 20px;
+      padding-bottom: 30px;
+    }
+
+    .exam-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: box-shadow 0.3s;
+      border-top: 3px solid #1a237e;
+    }
+
+    .exam-card:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .exam-header {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: #f8f9fa;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .exam-icon {
+      width: 60px;
+      height: 60px;
+      background: white;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a237e;
+      font-size: 16px;
+      font-weight: bold;
+      margin-right: 15px;
+      border: 2px solid #e0e0e0;
+      padding: 5px;
+    }
+
+    .exam-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .exam-title h2 {
+      color: #1a237e;
+      font-size: 1.3em;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .exam-title p {
+      color: #666;
+      font-size: 0.85em;
+    }
+
+    .exam-details {
+      padding: 15px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: #555;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    .detail-value {
+      color: #333;
+      font-weight: 500;
+      font-size: 0.9em;
+      text-align: right;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 0;
+      font-size: 0.8em;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .status.active {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-color: #66bb6a;
+    }
+
+    .status.upcoming {
+      background: #e3f2fd;
+      color: #1565c0;
+      border-color: #42a5f5;
+    }
+
+    .status.closed {
+      background: #ffebee;
+      color: #c62828;
+      border-color: #ef5350;
+    }
+
+    .download-btn {
+      width: calc(100% - 30px);
+      padding: 12px;
+      background: #1a237e;
+      color: white;
+      border: none;
+      border-radius: 0;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      margin: 0 15px 15px 15px;
+    }
+
+    .download-btn:hover {
+      background: #0d47a1;
+    }
+
+    .download-btn:disabled {
+      background: #9e9e9e;
+      cursor: not-allowed;
+    }
+
+    footer {
+      background: #263238;
+      padding: 25px;
+      text-align: center;
+      color: white;
+      margin-top: 0;
+    }
+
+    footer p {
+      color: #cfd8dc;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    footer a {
+      color: #ff9800;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .help-text {
+      background: #e3f2fd;
+      border-left: 4px solid #1976d2;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 0;
+    }
+
+    .help-text strong {
+      color: #0d47a1;
+      font-size: 1.1em;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .help-text ul {
+      margin-top: 10px;
+      margin-left: 20px;
+      color: #333;
+    }
+
+    .help-text li {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .view-details-btn {
+      width: calc(100% - 30px);
+      padding: 10px;
+      background: white;
+      color: #1a237e;
+      border: 2px solid #1a237e;
+      border-radius: 0;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin: 0 15px 15px 15px;
+    }
+
+    .view-details-btn:hover {
+      background: #1a237e;
+      color: white;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 0;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      border: 2px solid #1a237e;
+    }
+
+    .modal-header {
+      padding: 20px 25px;
+      background: #1a237e;
+      color: white;
+      border-bottom: 3px solid #ff9800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: white;
+      border: none;
+      color: #1a237e;
+      font-size: 1.3em;
+      cursor: pointer;
+      padding: 5px 12px;
+      transition: background 0.2s;
+      font-weight: bold;
+    }
+
+    .close-btn:hover {
+      background: #ff9800;
+      color: white;
+    }
+
+    .modal-body {
+      padding: 25px;
+    }
+
+    .modal-section {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .modal-section:last-child {
+      border-bottom: none;
+    }
+
+    .modal-section h3 {
+      color: #1a237e;
+      font-size: 1.2em;
+      margin-bottom: 15px;
+      font-weight: 600;
+      border-left: 4px solid #ff9800;
+      padding-left: 10px;
+    }
+
+    .modal-section p {
+      margin: 10px 0;
+      color: #333;
+      line-height: 1.7;
+      font-size: 0.95em;
+    }
+
+    .modal-section ul {
+      margin-left: 20px;
+      color: #333;
+    }
+
+    .modal-section li {
+      margin: 10px 0;
+      line-height: 1.7;
+    }
+
+    .dates-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #ddd;
+    }
+
+    .dates-table tr {
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .dates-table tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .dates-table td {
+      padding: 12px;
+      color: #333;
+      font-size: 0.95em;
+    }
+
+    .dates-table td:first-child {
+      width: 50%;
+      background: #f5f5f5;
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      padding: 20px 25px;
+      background: #f8f9fa;
+      border-top: 1px solid #ddd;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      .nav-links {
+        margin-bottom: 15px;
+      }
+
+      .search-box input {
+        width: 200px;
+      }
+
+      header h1 {
+        font-size: 1.5em;
+      }
+
+      .exam-grid {
+        grid-template-columns: 1fr;
+        margin: 15px;
+      }
+
+      .modal-content {
+        max-height: 95vh;
+      }
+
+      .modal-header h2 {
+        font-size: 1.2em;
+      }
+
+      .modal-section h3 {
+        font-size: 1.1em;
+      }
+
+      .notice, .help-text {
+        margin: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html" class="active">All Exams</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for exam..." />
+        <button onclick="performSearch()">Search</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>All Available Exams</h1>
+      <p>Government of India | Download your admit card for various competitive examinations</p>
+    </header>
+
+    <div class="notice">
+      <strong>Important Notice:</strong> Please check your exam date and download your admit card well in advance. Keep multiple copies for exam day.
+    </div>
+
+    <!-- Exam cards will be dynamically generated here -->
+    <div class="exam-grid"></div>
+
+
+    <div class="help-text">
+      <strong>How to Download Admit Card:</strong>
+      <ul>
+        <li>Click on the "Download Admit Card" button for your exam</li>
+        <li>Enter your Registration Number and Date of Birth</li>
+        <li>Download and take printout of your admit card</li>
+        <li>Carry the admit card along with a valid photo ID on exam day</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p><strong>Helpline:</strong> For any queries, contact: <a href="tel:9135152869">9135152869</a></p>
+      <p><strong>Email:</strong> <a href="mailto:2412200446@nitdelhi.ac.in">2412200446@nitdelhi.ac.in</a></p>
+      <p style="margin-top: 15px; color: #90a4ae; font-size: 0.9em;">© 2026 Admit Card Portal. All Rights Reserved. | Government of India</p>
+    </footer>
+  </div>
+
+  <script>
+    // ============================================
+    // EXAM DATA CONFIGURATION
+    // ============================================
+    // To add a new exam: Add a new object to this array
+    // To remove an exam: Delete the object from this array
+    // To update exam details: Modify the values in the object
+    
+    // Exams arranged by ranking, prestige, post level, and salary (highest to lowest)
+    const examData = [
+      {
+        id: 'upsc',
+        name: 'UPSC',
+        fullName: 'Civil Services Examination',
+        icon: 'UP',
+        logo: 'https://www.upsc.gov.in/sites/all/themes/upsc/images/logo-upsc.png',
+        examDate: '10 Mar 2026',
+        lastDate: '7 Mar 2026',
+        status: 'upcoming',
+        downloadLink: '#',
+        ranking: 1,
+        postLevel: 'IAS/IPS/IFS Officers',
+        salaryRange: '₹56,100 - ₹2,50,000/month',
+        eligibility: {
+          age: '21-32 years',
+          qualification: 'Graduate from recognized university',
+          nationality: 'Indian Citizen',
+          attempts: 'General: 6, OBC: 9, SC/ST: Unlimited'
+        },
+        examDetails: {
+          duration: '2 Hours (Each Paper)',
+          totalMarks: '400 (Prelims)',
+          negativeMarking: 'Yes (1/3 per wrong answer)',
+          examMode: 'Offline (OMR Based)'
+        },
+        syllabus: [
+          'General Studies Paper I',
+          'General Studies Paper II (CSAT)',
+          'Optional Subject (Mains)',
+          'Essay (Mains)',
+          'Interview/Personality Test'
+        ],
+        importantDates: {
+          applicationStart: '15 Jan 2026',
+          applicationEnd: '15 Feb 2026',
+          admitCardRelease: '5 Mar 2026',
+          examDate: '10 Mar 2026',
+          resultDate: '10 May 2026'
+        }
+      },
+      {
+        id: 'bpsc',
+        name: 'BPSC',
+        fullName: 'Bihar Public Service Commission',
+        icon: 'BP',
+        logo: 'https://www.bpsc.bih.nic.in/Logo/bpsc-logo.png',
+        examDate: '5 Mar 2026',
+        lastDate: '2 Mar 2026',
+        status: 'upcoming',
+        downloadLink: '#',
+        ranking: 2,
+        postLevel: 'BAS/DSP/SDO Officers',
+        salaryRange: '₹47,600 - ₹1,51,100/month',
+        eligibility: {
+          age: '21-37 years',
+          qualification: 'Graduate from recognized university',
+          nationality: 'Indian Citizen'
+        },
+        examDetails: {
+          duration: '3 Hours (Each Paper)',
+          totalMarks: '300',
+          negativeMarking: 'No',
+          examMode: 'Offline (OMR Based)'
+        },
+        syllabus: [
+          'General Studies Paper I',
+          'General Studies Paper II',
+          'Optional Subject',
+          'Essay',
+          'General Hindi'
+        ],
+        importantDates: {
+          applicationStart: '1 Jan 2026',
+          applicationEnd: '1 Feb 2026',
+          admitCardRelease: '25 Feb 2026',
+          examDate: '5 Mar 2026',
+          resultDate: '5 May 2026'
+        }
+      },
+      {
+        id: 'ssc',
+        name: 'SSC Exams',
+        fullName: 'Staff Selection Commission',
+        icon: 'SSC',
+        logo: 'https://ssc.nic.in/SSCFileServer/PortalManagement/UploadedFiles/logo_27_12_2017_15_07_35.jpg',
+        examDate: '15 Feb 2026',
+        lastDate: '12 Feb 2026',
+        status: 'active',
+        downloadLink: '#',
+        ranking: 3,
+        postLevel: 'Inspector/Auditor/Tax Assistant',
+        salaryRange: '₹35,400 - ₹1,12,400/month',
+        eligibility: {
+          age: '18-30 years',
+          qualification: '10+2 or Graduate',
+          nationality: 'Indian Citizen'
+        },
+        examDetails: {
+          duration: '2 Hours',
+          totalMarks: '200',
+          negativeMarking: 'Yes (0.25 per wrong answer)',
+          examMode: 'Computer Based Test (CBT)'
+        },
+        syllabus: [
+          'General Intelligence & Reasoning',
+          'General Awareness',
+          'Quantitative Aptitude',
+          'English Comprehension'
+        ],
+        importantDates: {
+          applicationStart: '1 Jan 2026',
+          applicationEnd: '31 Jan 2026',
+          admitCardRelease: '10 Feb 2026',
+          examDate: '15 Feb 2026',
+          resultDate: '15 Mar 2026'
+        }
+      },
+      {
+        id: 'bihar-daroga',
+        name: 'Bihar Daroga',
+        fullName: 'SI Recruitment Exam',
+        icon: 'BD',
+        logo: 'https://www.bpsc.bih.nic.in/Logo/bpsc-logo.png',
+        examDate: '25 Feb 2026',
+        lastDate: '22 Feb 2026',
+        status: 'active',
+        downloadLink: 'https://apply-bpssc.com/bpssc525weadmitcards/searchApplication',
+        ranking: 4,
+        postLevel: 'Sub Inspector (SI)',
+        salaryRange: '₹35,400 - ₹1,12,400/month',
+        eligibility: {
+          age: '20-25 years',
+          qualification: 'Graduate in any discipline',
+          nationality: 'Indian Citizen',
+          physical: 'Height: 165cm (Male), 155cm (Female)'
+        },
+        examDetails: {
+          duration: '2 Hours',
+          totalMarks: '100',
+          negativeMarking: 'Yes (0.20 per wrong answer)',
+          examMode: 'Computer Based Test (CBT)'
+        },
+        syllabus: [
+          'General Hindi',
+          'General Studies',
+          'Mathematics',
+          'Mental Ability',
+          'Current Affairs'
+        ],
+        importantDates: {
+          applicationStart: '10 Jan 2026',
+          applicationEnd: '10 Feb 2026',
+          admitCardRelease: '20 Feb 2026',
+          examDate: '25 Feb 2026',
+          resultDate: '25 Mar 2026'
+        }
+      },
+      {
+        id: 'bihar-police',
+        name: 'Bihar Police',
+        fullName: 'Constable Recruitment',
+        icon: 'BP',
+        logo: 'https://www.bpsc.bih.nic.in/Logo/bpsc-logo.png',
+        examDate: '20 Feb 2026',
+        lastDate: '18 Feb 2026',
+        status: 'active',
+        downloadLink: '#',
+        ranking: 5,
+        postLevel: 'Police Constable',
+        salaryRange: '₹21,700 - ₹69,100/month',
+        eligibility: {
+          age: '18-25 years',
+          qualification: '12th Pass',
+          nationality: 'Indian Citizen',
+          physical: 'Height: 165cm (Male), 155cm (Female)'
+        },
+        examDetails: {
+          duration: '2 Hours',
+          totalMarks: '100',
+          negativeMarking: 'No',
+          examMode: 'Offline (OMR Based)'
+        },
+        syllabus: [
+          'General Knowledge',
+          'Current Affairs',
+          'Mathematics',
+          'Mental Ability & Reasoning',
+          'Bihar GK'
+        ],
+        importantDates: {
+          applicationStart: '5 Jan 2026',
+          applicationEnd: '5 Feb 2026',
+          admitCardRelease: '15 Feb 2026',
+          examDate: '20 Feb 2026',
+          resultDate: '20 Mar 2026'
+        }
+      },
+      {
+        id: 'gate',
+        name: 'GATE',
+        fullName: 'Graduate Aptitude Test',
+        icon: 'GT',
+        logo: 'https://gate2024.iisc.ac.in/wp-content/uploads/2023/07/gate-logo.png',
+        examDate: '15 Feb 2026',
+        lastDate: '12 Feb 2026',
+        status: 'active',
+        downloadLink: '#',
+        ranking: 6,
+        postLevel: 'PSU Engineer/M.Tech Admission',
+        salaryRange: '₹40,000 - ₹1,80,000/month (PSU)',
+        eligibility: {
+          age: 'No age limit',
+          qualification: 'B.E./B.Tech or equivalent',
+          nationality: 'No restriction'
+        },
+        examDetails: {
+          duration: '3 Hours',
+          totalMarks: '100',
+          negativeMarking: 'Yes (1/3 for MCQ, 2/3 for NAT)',
+          examMode: 'Computer Based Test (CBT)'
+        },
+        syllabus: [
+          'Engineering Mathematics',
+          'General Aptitude',
+          'Subject Specific (Choose 1 from 29 papers)'
+        ],
+        importantDates: {
+          applicationStart: '1 Jan 2026',
+          applicationEnd: '31 Jan 2026',
+          admitCardRelease: '10 Feb 2026',
+          examDate: '15 Feb 2026',
+          resultDate: '15 Mar 2026'
+        }
+      },
+      {
+        id: 'jee-main',
+        name: 'JEE Main',
+        fullName: 'Joint Entrance Examination',
+        icon: 'JE',
+        logo: 'https://jeemain.nta.nic.in/webinfo2022/images/jee-main-logo.png',
+        examDate: '1 Apr 2026',
+        lastDate: '28 Mar 2026',
+        status: 'upcoming',
+        downloadLink: '#',
+        ranking: 7,
+        postLevel: 'Engineering College Admission',
+        salaryRange: 'Future: ₹3-25 LPA avg (after B.Tech)',
+        eligibility: {
+          age: 'No age limit',
+          qualification: '12th Pass with PCM (75% for General, 65% for SC/ST)',
+          nationality: 'Indian/NRI/OCI/PIO',
+          attempts: 'Maximum 6 attempts'
+        },
+        examDetails: {
+          duration: '3 Hours',
+          totalMarks: '300',
+          negativeMarking: 'Yes (1 mark per wrong answer)',
+          examMode: 'Computer Based Test (CBT)'
+        },
+        syllabus: [
+          'Physics (30 Questions)',
+          'Chemistry (30 Questions)',
+          'Mathematics (30 Questions)'
+        ],
+        importantDates: {
+          applicationStart: '1 Feb 2026',
+          applicationEnd: '1 Mar 2026',
+          admitCardRelease: '25 Mar 2026',
+          examDate: '1 Apr 2026',
+          resultDate: '30 Apr 2026'
+        }
+      },
+      {
+        id: 'neet',
+        name: 'NEET',
+        fullName: 'Medical Entrance Exam',
+        icon: 'NE',
+        logo: 'https://neet.nta.nic.in/webinfo2022/images/neet-logo.png',
+        examDate: '5 May 2026',
+        lastDate: '2 May 2026',
+        status: 'upcoming',
+        downloadLink: '#',
+        ranking: 8,
+        postLevel: 'MBBS/BDS Admission',
+        salaryRange: 'Future: ₹6-20 LPA avg (after MBBS)',
+        eligibility: {
+          age: 'Minimum 17 years, No upper age limit',
+          qualification: '12th with Physics, Chemistry, Biology (50% for General)',
+          nationality: 'Indian/NRI/OCI/PIO/Foreign National'
+        },
+        examDetails: {
+          duration: '3 Hours 20 Minutes',
+          totalMarks: '720',
+          negativeMarking: 'Yes (1 mark per wrong answer)',
+          examMode: 'Offline (OMR Based)'
+        },
+        syllabus: [
+          'Physics (45 Questions)',
+          'Chemistry (45 Questions)',
+          'Biology (90 Questions - Botany & Zoology)'
+        ],
+        importantDates: {
+          applicationStart: '1 Mar 2026',
+          applicationEnd: '1 Apr 2026',
+          admitCardRelease: '28 Apr 2026',
+          examDate: '5 May 2026',
+          resultDate: '5 Jun 2026'
+        }
+      }
+    ];
+
+    // ============================================
+    // SEARCH FUNCTIONALITY
+    // ============================================
+    
+    function performSearch() {
+      const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+      filterExams(searchTerm);
+    }
+
+    function filterExams(searchTerm) {
+      const examCards = document.querySelectorAll('.exam-card');
+      let visibleCount = 0;
+
+      examCards.forEach(card => {
+        const examId = card.getAttribute('data-exam-id');
+        const exam = examData.find(e => e.id === examId);
+        
+        if (!searchTerm || 
+            exam.name.toLowerCase().includes(searchTerm) ||
+            exam.fullName.toLowerCase().includes(searchTerm) ||
+            exam.postLevel.toLowerCase().includes(searchTerm)) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Show message if no results
+      let noResultsMsg = document.getElementById('noResultsMsg');
+      if (visibleCount === 0) {
+        if (!noResultsMsg) {
+          noResultsMsg = document.createElement('div');
+          noResultsMsg.id = 'noResultsMsg';
+          noResultsMsg.style.padding = '40px';
+          noResultsMsg.style.textAlign = 'center';
+          noResultsMsg.style.color = '#666';
+          noResultsMsg.style.fontSize = '1.2em';
+          document.querySelector('.exam-grid').appendChild(noResultsMsg);
+        }
+        noResultsMsg.innerHTML = `<p>No exams found for "<strong>${searchTerm}</strong>"</p><p style="margin-top: 10px; font-size: 0.9em;">Try searching with different keywords</p>`;
+      } else if (noResultsMsg) {
+        noResultsMsg.remove();
+      }
+    }
+
+    // Check URL parameters for search query
+    function checkURLParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const searchQuery = urlParams.get('q');
+      if (searchQuery) {
+        document.getElementById('searchInput').value = searchQuery;
+        filterExams(searchQuery.toLowerCase());
+      }
+    }
+
+    // ============================================
+    // DYNAMIC EXAM CARD GENERATION
+    // ============================================
+    
+    function generateExamCards() {
+      const examGrid = document.querySelector('.exam-grid');
+      examGrid.innerHTML = ''; // Clear existing cards
+      
+      examData.forEach(exam => {
+        const card = document.createElement('div');
+        card.className = 'exam-card';
+        card.setAttribute('data-exam-id', exam.id);
+        
+        card.innerHTML = `
+          <div class="exam-header">
+            <div class="exam-icon">
+              <img src="${exam.logo}" alt="${exam.name} Logo" class="exam-logo" onerror="this.parentElement.innerHTML='${exam.icon}'">
+            </div>
+            <div class="exam-title">
+              <h2>${exam.name}</h2>
+              <p>${exam.fullName}</p>
+            </div>
+          </div>
+          <div class="exam-details">
+            <div class="detail-row">
+              <span class="detail-label">Post Level:</span>
+              <span class="detail-value">${exam.postLevel}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Salary Range:</span>
+              <span class="detail-value">${exam.salaryRange}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Exam Date:</span>
+              <span class="detail-value">${exam.examDate}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Status:</span>
+              <span class="status ${exam.status}">${exam.status.charAt(0).toUpperCase() + exam.status.slice(1)}</span>
+            </div>
+          </div>
+          <a href="${exam.downloadLink}" class="download-btn" onclick="handleDownload(event, '${exam.id}')">Download Admit Card</a>
+          <button class="view-details-btn" onclick="window.location.href='exam-${exam.id}.html'">View Full Details</button>
+        `;
+        
+        examGrid.appendChild(card);
+      });
+      
+      // Disable buttons for closed exams
+      document.querySelectorAll('.status.closed').forEach(status => {
+        const card = status.closest('.exam-card');
+        const btn = card.querySelector('.download-btn');
+        btn.style.background = '#9e9e9e';
+        btn.style.cursor = 'not-allowed';
+        btn.textContent = 'Download Closed';
+        btn.onclick = (e) => e.preventDefault();
+      });
+    }
+
+    // ============================================
+    // DOWNLOAD HANDLER
+    // ============================================
+    
+    function handleDownload(event, examId) {
+      event.preventDefault();
+      const exam = examData.find(e => e.id === examId);
+      
+      if (exam.status === 'closed') {
+        alert('Admit card download is closed for this exam.');
+        return;
+      }
+      
+      if (exam.downloadLink === '#') {
+        alert(`Admit Card for ${exam.name}\n\nNote: The download link will be available soon.\nPlease update the downloadLink property in the exam data.`);
+      } else {
+        // Redirect to actual download link
+        window.location.href = exam.downloadLink;
+      }
+    }
+
+    // ============================================
+    // EXAM DETAILS MODAL
+    // ============================================
+    
+    function showExamDetails(examId) {
+      const exam = examData.find(e => e.id === examId);
+      
+      let syllabusHTML = exam.syllabus.map(item => `<li>${item}</li>`).join('');
+      let eligibilityHTML = Object.entries(exam.eligibility)
+        .map(([key, value]) => `<p><strong>${key.charAt(0).toUpperCase() + key.slice(1)}:</strong> ${value}</p>`)
+        .join('');
+      let examDetailsHTML = Object.entries(exam.examDetails)
+        .map(([key, value]) => `<p><strong>${key.replace(/([A-Z])/g, ' $1').trim().charAt(0).toUpperCase() + key.replace(/([A-Z])/g, ' $1').trim().slice(1)}:</strong> ${value}</p>`)
+        .join('');
+      let datesHTML = Object.entries(exam.importantDates)
+        .map(([key, value]) => `<tr><td><strong>${key.replace(/([A-Z])/g, ' $1').trim().charAt(0).toUpperCase() + key.replace(/([A-Z])/g, ' $1').trim().slice(1)}:</strong></td><td>${value}</td></tr>`)
+        .join('');
+      
+      const modalHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+              <h2>${exam.name} - Complete Details</h2>
+              <button class="close-btn" onclick="closeModal()">✖</button>
+            </div>
+            <div class="modal-body">
+              
+              <section class="modal-section">
+                <h3>Post & Salary Details</h3>
+                <p><strong>Post Level:</strong> ${exam.postLevel}</p>
+                <p><strong>Salary Range:</strong> ${exam.salaryRange}</p>
+                <p><strong>Ranking:</strong> #${exam.ranking} (Based on prestige & salary)</p>
+              </section>
+              
+              <section class="modal-section">
+                <h3>Eligibility Criteria</h3>
+                ${eligibilityHTML}
+              </section>
+              
+              <section class="modal-section">
+                <h3>Exam Details</h3>
+                ${examDetailsHTML}
+              </section>
+              
+              <section class="modal-section">
+                <h3>Syllabus</h3>
+                <ul>${syllabusHTML}</ul>
+              </section>
+              
+              <section class="modal-section">
+                <h3>Important Dates</h3>
+                <table class="dates-table">
+                  ${datesHTML}
+                </table>
+              </section>
+              
+            </div>
+            <div class="modal-footer">
+              <a href="${exam.downloadLink}" class="download-btn" onclick="handleDownload(event, '${exam.id}')">Download Admit Card</a>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.body.insertAdjacentHTML('beforeend', modalHTML);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.querySelector('.modal-overlay');
+      if (modal) {
+        modal.remove();
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ============================================
+    // INITIALIZE ON PAGE LOAD
+    // ============================================
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      generateExamCards();
+      checkURLParams();
+    });
+
+    // Allow search on Enter key
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+  </script>
+</body>
+</html>
